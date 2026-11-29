@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All app data lives in browser localStorage via src/lib/store.ts (useSyncExternalStore); hackathon brief forbids backends and paid APIs.
+- Every UI string goes through src/lib/i18n.ts (en/hi/kok); new languages = new dictionary entry.
+- Voice uses only the browser Web Speech APIs (src/lib/speech.ts); Konkani recognition falls back to hi-IN and must tell the user.
+- Signed-in pages live under the pathless src/routes/_authenticated layout, which guards client-side after hydration.
+- Emergency/family notifications are simulated; never claim a message was delivered.
