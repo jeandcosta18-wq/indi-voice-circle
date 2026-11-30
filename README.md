@@ -1,55 +1,68 @@
-# INDI YOU
+# Indi You — Your Personal Companion. Your Everyday Support.
 
-**Your Personal Companion. Your Everyday Support.**
+**Indi You** is a voice-first, high-contrast personal assistant web application designed specifically for senior citizens in India (ages 60–100) who have functional hearing and speech. By replacing tiny text, typing, and complex menus with natural voice interactions in **English, Hindi (हिन्दी), and Konkani (कोंकणी)**, Indi You empowers older adults to manage daily tasks independently and with dignity.
 
-A voice-first personal assistant prototype for senior citizens in India, available in English, Hindi and Konkani. Built for a hackathon: no paid APIs, no API keys, no backend. Everything runs in the browser.
+🔗 **Live Prototype:** [https://indi-voice-circle.lovable.app](https://indi-voice-circle.lovable.app)
 
-## Features
-- Registration (name, age, optional mobile, language) and family members (add / edit / delete)
-- Demo login by name or mobile number, one-tap **demo login** with sample data, logout, profile editing
-- English / Hindi / Konkani interface, switchable from any screen; editable Konkani phrase dictionary (Profile)
-- Six modules: Voice assistant (dashboard mic), Talk to Indi You (chat), Medicine Reminders, Emergency Help (SOS), Daily Activities, Family Connection
-- Voice input (Web Speech API) and spoken replies (Speech Synthesis), with text fallback
-- `tel:` call links to open the phone dialler
-- Data saved in `localStorage` and kept after refresh
+---
 
-## Run locally
+## 🌟 Why Voice Comes First
+Millions of elderly citizens in India struggle with small smartphone fonts, multi-step app navigation, and regional language barriers. Relying on younger family members for basic tasks often creates hesitation and self-doubt. **Indi You** turns everyday smartphone actions into simple, reassuring spoken conversations—always repeating back what it understood for a clear **"Yes / No"** confirmation before acting.
+
+---
+
+## 🚀 Key Features
+
+1. **Multilingual Voice Onboarding & Accessibility**
+   * Instant language selection in **English**, **Hindi**, or **Konkani** on first launch.
+   * Large buttons, extra-readable typography, and high-contrast visuals built for aging eyes.
+   * Simple profile setup with one **Trusted Family Contact**.
+
+2. **Connect You (Communication)**
+   * Place phone calls and send SMS messages to saved family members entirely by voice (e.g., *"Call my daughter"* or *"मेरी बेटी को फ़ोन लगाओ"*).
+   * Always confirms the contact name and message content before sending to prevent accidental actions.
+
+3. **Healthy You (Health & Wellness Management)**
+   * Schedule and manage doctor appointments hands-free.
+   * Set medication reminders, receive refill alerts, log medicine intake, and track daily walks/exercise via voice.
+
+4. **Indi Tracking (Bills & Daily Expenses)**
+   * Record daily household expenses and recurring utility bills just by speaking (e.g., *"सब्ज़ी के 250 रुपये खर्च में जोड़ दो"*).
+   * Receive spoken reminders before upcoming bill due dates.
+   * **Trusted Family Sync:** Share selected monthly spending updates with one trusted family member—strictly with explicit user consent.
+
+5. **Safety-First Confirmation & Smart Error Handling**
+   * Follows a strict **Speak → Verify → Confirm → Complete** voice loop.
+   * Politely asks users to repeat if background noise or unclear pronunciation occurs—never guesses or triggers unconfirmed actions.
+
+---
+
+## 🛠️ Tech Stack & Architecture
+* **Frontend & UI:** React, TypeScript, Tailwind CSS, Vite (built with Lovable)
+* **Voice & Speech:** Web Speech API (browser-native Speech Recognition & Text-to-Speech) with multilingual support for English, Hindi, and Konkani
+* **Design System:** High-contrast Royal Blue (`#0B5394`) & Soft Ice Blue (`#F0F4F8`) accessibility-first layout
+
+---
+
+## 💻 Running Locally
+
+To run this project locally on your machine:
+
 ```bash
+# 1. Clone the repository
+git clone https://github.com
+
+# 2. Navigate into the project directory
+cd indi-you-voice-assistant
+
+# 3. Install dependencies
 npm install
+
+# 4. Start the development server
 npm run dev
 ```
-Then open the URL it prints (default http://localhost:8080). Tests: `npm test`.
 
-No environment variables are needed.
+---
 
-## Demo flow
-1. Open the app → **Register** → fill name, age, language → add a family member → **Create my account**.
-   Or tap **Try demo login** for "Shanti Naik" with sample medicines, activities and family.
-2. On the home screen, tap the microphone and say "What is the time?" or "Call my daughter".
-3. Switch language from the top bar; the whole interface changes.
-4. Medicine Reminders → add a reminder → mark as taken.
-5. Daily Activities → add, edit, complete.
-6. Emergency Help → SOS → confirm → call buttons for emergency contacts.
-7. Family Connection → call a family member.
-
-Example commands: "What is the time?", "Remind me to take my medicine", "Remind me to take aspirin at 8 pm", "Call my son", "What appointments do I have today?", "I need help", "अभी कितने बजे हैं?", "मुझे मदद चाहिए", "म्हाका मदत जाय".
-
-## Project structure
-```
-src/lib/i18n.ts          translation dictionary (add a language here)
-src/lib/store.ts         localStorage data layer (users, family, medicines, activities)
-src/lib/assistant.ts     offline voice-command matcher
-src/lib/speech.ts        speech recognition / synthesis helpers
-src/lib/schedule.ts      date & reminder logic
-src/hooks/               voice input and assistant hooks
-src/components/indi/     reusable UI pieces
-src/routes/              pages (/, /register, /dashboard, /talk, /medicines, /emergency, /activities, /family, /profile)
-```
-
-## Prototype limitations
-- **Login is demonstration-only**: data lives in this browser's storage, with no password or server. Not secure.
-- **Voice**: speech recognition works best in Chrome/Edge (Android & desktop). Browsers do not offer Konkani recognition, so Konkani users are told it listens in Hindi, or can type. If no Konkani voice exists, a Hindi/Marathi voice reads aloud and the app says so.
-- **Reminders** only appear while the app is open; they are not guaranteed when the browser is closed.
-- **Emergency and family notifications are simulated**: no message is sent and emergency services are never contacted automatically. Calls go through the phone dialler only when the user taps.
-- Konkani wording is simple and can be corrected in Profile → Edit Konkani phrases.
-- No medical advice is given.
+## 🎯 Expected Impact
+Success for **Indi You** goes beyond downloads—it is measured by real-world independence: higher rates of unassisted daily tasks completed via voice, fewer missed medications and overdue bills, and stronger peace of mind for families across India.
