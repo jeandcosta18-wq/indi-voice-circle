@@ -2,7 +2,7 @@
 import type { TKey } from "./i18n";
 import type { FamilyMember, Relation } from "./store";
 
-export type AppPath = "/talk" | "/medicines" | "/emergency" | "/activities" | "/family" | "/dashboard";
+export type AppPath = "/talk" | "/medicines" | "/emergency" | "/activities" | "/family" | "/dashboard" | "/appointments" | "/budget";
 
 export interface AssistantResult {
   intent: string;
@@ -79,6 +79,13 @@ export function respond(input: string, family: FamilyMember[]): AssistantResult 
   const tokens = text.split(" ");
 
   if (has(text, tokens, KW.emergency)) return { intent: "emergency", replyKey: "resp_help", navigate: "/emergency" };
+
+  if (/doctor|clinic|डॉक्टर|दोतोर/.test(text) || /(?:book|save|add).*appointment/.test(text)) {
+    return { intent: "appointment", replyKey: "resp_appointment", navigate: "/appointments" };
+  }
+  if (/budget|spen[dt]|expense|बजट|खर्च|बजेट/.test(text)) {
+    return { intent: "budget", replyKey: "resp_budget", navigate: "/budget" };
+  }
 
   if (has(text, tokens, KW.call)) {
     const f = findFamilyMember(text, family);

@@ -35,3 +35,6 @@ use the editor.
 - Voice uses only the browser Web Speech APIs (src/lib/speech.ts); Konkani recognition falls back to hi-IN and must tell the user.
 - Signed-in pages live under the pathless src/routes/_authenticated layout, which guards client-side after hydration.
 - Emergency/family notifications are simulated; never claim a message was delivered.
+
+- Doctor appointments share the activity planner and doctor-type activity records so both screens stay in sync.
+- Spending stores integer paise per user with optional fields for older local profiles; this avoids rounding errors and preserves existing data.

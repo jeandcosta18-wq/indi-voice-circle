@@ -8,6 +8,16 @@ const family: FamilyMember[] = [
 ];
 
 describe("assistant commands", () => {
+  it("opens doctor appointments for booking requests", () => {
+    expect(respond("Book a doctor appointment", family).navigate).toBe("/appointments");
+    expect(respond("डॉक्टर की अपॉइंटमेंट", family).navigate).toBe("/appointments");
+    expect(respond("दोतोराची भेट", family).navigate).toBe("/appointments");
+  });
+  it("opens spending for budget requests", () => {
+    expect(respond("How much have I spent?", family).navigate).toBe("/budget");
+    expect(respond("मेरा खर्च", family).navigate).toBe("/budget");
+    expect(respond("म्हजें बजेट", family).navigate).toBe("/budget");
+  });
   it("answers the time in English and Hindi", () => {
     expect(respond("What is the time?", family).intent).toBe("time");
     expect(respond("अभी कितने बजे हैं?", family).intent).toBe("time");

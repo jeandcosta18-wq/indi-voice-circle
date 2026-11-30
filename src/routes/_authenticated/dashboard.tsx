@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CalendarCheck, HeartHandshake, MessageCircle, Phone, Pill, Siren } from "lucide-react";
+import { CalendarCheck, HeartHandshake, MessageCircle, Phone, Pill, Siren, Stethoscope, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Card } from "@/components/indi/Field";
 import { VoicePanel } from "@/components/indi/VoicePanel";
 import { LANGS } from "@/lib/i18n";
+import { expenseTotal, formatRupees } from "@/lib/budget";
 import { activitiesForDay, medsForDay, todayStr } from "@/lib/schedule";
 import { formatDate, formatHHMM, formatTime } from "@/lib/speech";
 import { toggleTaken, useCurrent, useT } from "@/lib/store";
@@ -37,6 +38,8 @@ const TILES = [
   { to: "/medicines", key: "medicines", icon: Pill, cls: "bg-accent text-accent-foreground" },
   { to: "/emergency", key: "emergency", icon: Siren, cls: "bg-destructive text-destructive-foreground" },
   { to: "/activities", key: "activities", icon: CalendarCheck, cls: "bg-secondary text-secondary-foreground border-2 border-primary/30" },
+  { to: "/appointments", key: "appointments", icon: Stethoscope, cls: "bg-secondary text-secondary-foreground border-2 border-primary/30" },
+  { to: "/budget", key: "budget", icon: Wallet, cls: "bg-teal-soft text-foreground border-2 border-accent/40" },
   { to: "/family", key: "familyConn", icon: HeartHandshake, cls: "bg-teal-soft text-foreground border-2 border-accent/40" },
 ] as const;
 
@@ -82,6 +85,7 @@ function Dashboard() {
           >
             <Icon className="size-10" aria-hidden />
             {t(key)}
+            {key === "budget" && <span className="text-base font-semibold">{t("spentMonth")}: {formatRupees(expenseTotal(data.expenses ?? [], today.slice(0, 7)), lang)}</span>}
           </Link>
         ))}
       </nav>

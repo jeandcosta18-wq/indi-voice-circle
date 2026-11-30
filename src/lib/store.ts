@@ -40,7 +40,18 @@ export interface Activity {
   time: string;
   done: boolean;
 }
+export type ExpenseCategory = "health" | "food" | "travel" | "home" | "other";
+export const EXPENSE_CATEGORIES: ExpenseCategory[] = ["health", "food", "travel", "home", "other"];
+export interface Expense {
+  id: string;
+  title: string;
+  amount: number; // integer paise
+  date: string;
+  category: ExpenseCategory;
+}
 export interface UserData {
+  expenses?: Expense[]; // optional for existing saved profiles
+  monthlyBudget?: number; // integer paise
   medicines: Medicine[];
   activities: Activity[];
 }
@@ -285,4 +296,22 @@ export function deleteActivity(id: string) {
 }
 export function toggleActivity(id: string) {
   updateData((d) => ({ ...d, activities: d.activities.map((a) => (a.id === id ? { ...a, done: !a.done } : a)) }));
+}
+
+// ---------- spending ----------
+export function saveExpense(expense: Omit<Expense, "id"> & { id?: string }) {
+  if (!expense.title.trim() || !Number.isSafeInteger(expense.amount) || expense.amount <= 0) return;
+  updateData((d) => {
+    const expenses = d.expenses ?? [];
+    const saved: Expense = { ...expense, title: expense.title.trim(), id: expense.id ?? uid() };
+    return { ...d, expenses: expenses.some((e) => e.id === saved.id)
+      ? expenses.map((e) => e.id === saved.id ? saved : e) : [...expenses, saved] };
+  });
+}
+export function deleteExpense(id: string) {
+  updateData((d) => ({ ...d, expenses: (d.expenses ?? []).filter((e) => e.id !== id) }));
+}
+export function setMonthlyBudget(amount: number) {
+  if (!Number.isSafeInteger(amount) || amount < 0) return;
+  updateData((d) => ({ ...d, monthlyBudget: amount }));
 }
